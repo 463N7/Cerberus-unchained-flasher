@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Set up home Wi-Fi and manual wardriving log uploads on Cerberus Unchained rev144.">
+  <meta name="description" content="Set up home Wi-Fi and manual wardriving log uploads on Cerberus Unchained rev154.">
   <title>Wardriving upload setup · Cerberus Unchained</title>
   <style>
     :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#080f11;color:#dfe8e7;line-height:1.65}
@@ -12,14 +12,14 @@
 </head>
 <body>
   <a href="../#sd-assets">← Back to the flasher and SD downloads</a>
-  <p class="eyebrow">CERBERUS UNCHAINED / REV144</p>
+  <p class="eyebrow">CERBERUS UNCHAINED / REV154</p>
   <h1>Upload when you choose.</h1>
-  <p>Stop recording, then open <strong>Scan → Wardriving → LOGS / UPLOAD</strong>. Uploads use your home Wi-Fi and need your action and service credentials. Saving or importing settings does not connect or upload.</p>
-  <p class="note">Experimental release: WiGLE has acknowledged an upload, but account processing and credit need separate confirmation. The last WDGWars attempt failed during its TLS handshake. Live Wardrift uploads remain unverified.</p>
+  <p>Stop recording, then open <strong>Scan → Wardriving → LOGS / UPLOAD</strong>. Uploads use your home Wi-Fi and need your action and service credentials. Saving or importing settings does not connect or upload. Turn <strong>Wardriving Testing</strong> off before recording a log you intend to upload.</p>
+  <p class="note">Rev154 is a development candidate. Earlier WiGLE delivery was acknowledged, but account processing and credit need separate confirmation. An earlier WDGWars attempt failed during its TLS handshake; live Wardrift uploads remain unverified. Upload services have not been revalidated with rev154.</p>
 
   <section aria-labelledby="profile"><h2 id="profile">Import your settings from SD</h2>
     <ol>
-      <li><a href="../downloads/wardrive-upload.example.rev144.json" download>Download the empty upload profile</a>. Fill a private copy on your computer. Keep all sections and field names exactly as supplied.</li>
+      <li><a href="../downloads/wardrive-upload.example.rev149.json" download>Download the compatible empty upload profile</a>. The rev149 example matches rev154's current source format. Fill a private copy on your computer. Keep all sections and field names exactly as supplied.</li>
       <li>Enter your home Wi-Fi <code>ssid</code> and <code>password</code>. The access point must offer <strong>2.4 GHz</strong>. A blank password means an open network. Enterprise authentication and captive-portal sign-in are not supported.</li>
       <li>For each service you want to use, enter its credentials and change <code>enabled</code> to <code>true</code>. Leave unused services empty and disabled. WiGLE needs both <code>api_name</code> and <code>api_token</code>; WDGWars needs a 64-character hexadecimal token; Wardrift needs its device/API token.</li>
       <li>Save as UTF-8 without a byte-order mark, named <strong>UPLOAD.JSON</strong>, and copy to <code>CERBERUS/CONFIG/UPLOAD.JSON</code> on the SD card. Create <code>CONFIG</code> if needed. Safely eject the card or USB drive and return SD ownership to Cerberus.</li>
@@ -38,7 +38,7 @@
 
   <section aria-labelledby="record"><h2 id="record">Record and select a log</h2>
     <p>Before START, wait for <strong>GPS DATA &gt; FIX + UTC / WIGLE CSV</strong>. During recording, check that <strong>SD: … ROWS</strong> increases. Stop and wait for <strong>CSV SAVED / OPEN LOGS BELOW</strong>.</p>
-    <p>Rev144 saves one WiGLE 1.6 file per session, such as <code>CERBERUS/WARD/CERBWardrive001.CSV</code>, preserving repeated valid sightings. Scanning can run without GPS, but no CSV row is saved without valid position and UTC. If no eligible rows were saved, <strong>STOPPED / NO CSV SAVED</strong> explains why. A scan alone does not mean a file was recorded.</p>
+    <p>With Wardriving Testing off, rev154 requires a fresh GPS fix to start a normal recording. It saves eligible rows with valid position and UTC in a WiGLE 1.6 file, such as <code>CERBERUS/WARD/CERBWardrive001.CSV</code>. Testing mode can start without GPS, but writes local test files that are excluded from uploads. If no eligible rows were saved, <strong>STOPPED / NO CSV SAVED</strong> explains why. A scan alone does not mean a file was recorded.</p>
     <p>Open <strong>LOGS / UPLOAD</strong> and review a file's rows and status. Legacy unlocated logs stay local and cannot upload. Malformed files need review on a computer; the device does not silently rewrite them.</p>
   </section>
 

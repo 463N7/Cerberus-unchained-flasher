@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "product": "Cerberus Unchained",
+  "releaseId": "cerberus-unchained-0.1.0-dev.rev154",
+  "version": "0.1.0-dev.rev154",
+  "status": "development candidate",
+  "hardwareValidation": "not performed by packaging",
+  "builtUtc": "2026-12-04T22:41:25.157554+00:00",
+  "sourceSha256": "ff1d78dd301bde85bc67625cebb92b369740c7503f691dbbc7959858295cec6d",
+  "packageManifestSha256": "159c8c17b83d29d1391f63b018e710d97f1f9515d1c9630d46997f004592a19c",
+  "hardware": {
+    "s3FlashBytes": 16777216,
+    "s3PsramBytes": 2097152,
+    "c5MinimumFlashBytes": 2097152
+  },
+  "expectations": {
+    "protocol": 2,
+    "c5Firmware": 78
+  },
+  "notices": [
+    "WATCH_SIGNATURES.md",
+    "WATCH_THIRD_PARTY_NOTICES.md"
+  ],
+  "targets": {
+    "bridge": {
+      "chip": "esp32s3",
+      "flashSizeBytes": 16777216,
+      "flashSize": "16MB",
+      "flashMode": "dio",
+      "flashFrequency": "80m",
+      "baud": 460800,
+      "eraseRegions": [],
+      "parts": [
+        {
+          "role": "bootloader",
+          "path": "bridge/bootloader.bin",
+          "offset": 0,
+          "size": 21056,
+          "sha256": "65fb80537dd018c7575f0a9fc5efff7be997ece7bcc45f307d0dfe00fd66ceb6",
+          "md5": "8c1d58ff50c0b47455d1d0764424c1e3"
+        },
+        {
+          "role": "partition-table",
+          "path": "bridge/partition-table.bin",
+          "offset": 32768,
+          "size": 3072,
+          "sha256": "9d1eb78d85bfd8cf40269ee4d50d15ae94cebd7d36de112c01944bc91d4726a7",
+          "md5": "d48fb3b6f109e72257839a122ea8c587"
+        },
+        {
+          "role": "app",
+          "path": "bridge/app.bin",
+          "offset": 65536,
+          "size": 257200,
+          "sha256": "ae2c4ace0bad82f08e0c33862dd0b71bfb207baf9a227fc3492286880ddf137a",
+          "md5": "745397c6bfd69df41b27b1335cd0b491"
+        }
+      ],
+      "partitions": [
+        {
+          "name": "nvs",
+          "type": 1,
+          "subtype": 2,
+          "offset": 36864,
+          "size": 24576
+        },
+        {
+          "name": "phy_init",
+          "type": 1,
+          "subtype": 1,
+          "offset": 61440,
+          "size": 4096
+        },
+        {
+          "name": "factory",
+          "type": 0,
+          "subtype": 0,
+          "offset": 65536,
+          "size": 7340032
+        },
+        {
+          "name": "coredump",
+          "type": 1,
+          "subtype": 3,
+          "offset": 7405568,
+          "size": 262144
+        }
+      ]
+    },
+    "c5": {
+      "chip": "esp32c5",
+      "flashSizeBytes": 2097152,
+      "flashSize": "2MB",
+      "flashMode": "dio",
+      "flashFrequency": "80m",
+      "baud": 115200,
+      "eraseRegions": [
+        {
+          "offset": 0,
+          "size": 4096,
+          "reason": "legacy-boot-header"
+        }
+      ],
+      "parts": [
+        {
+          "role": "bootloader",
+          "path": "c5/bootloader.bin",
+          "offset": 8192,
+          "size": 22176,
+          "sha256": "1be347356711d6d63c65a7df9faa05bbd6c876870456ca5db7a0d2112458d03d",
+          "md5": "5649e7a011664d4b3a1e64cb4c601ff1"
+        },
+        {
+          "role": "partition-table",
+          "path": "c5/partition-table.bin",
+          "offset": 32768,
+          "size": 3072,
+          "sha256": "520c18ca0bda73aed288d427d260ab051d71219f605707350e6c42401f4836fc",
+          "md5": "b87dcdfd58f072a1e7b50b94abe79496"
+        },
+        {
+          "role": "app",
+          "path": "c5/app.bin",
+          "offset": 65536,
+          "size": 1747440,
+          "sha256": "4c669cebcfc6a3840ebb3403e77a51c7bc975530dd139696d88231cbde8224c2",
+          "md5": "167a83b473f0c2f768c4d2a898727f59"
+        }
+      ],
+      "partitions": [
+        {
+          "name": "nvs",
+          "type": 1,
+          "subtype": 2,
+          "offset": 36864,
+          "size": 24576
+        },
+        {
+          "name": "phy_init",
+          "type": 1,
+          "subtype": 1,
+          "offset": 61440,
+          "size": 4096
+        },
+        {
+          "name": "factory",
+          "type": 0,
+          "subtype": 0,
+          "offset": 65536,
+          "size": 2031616
+        }
+      ]
+    },
+    "s3": {
+      "chip": "esp32s3",
+      "flashSizeBytes": 16777216,
+      "flashSize": "16MB",
+      "flashMode": "dio",
+      "flashFrequency": "80m",
+      "baud": 460800,
+      "eraseRegions": [],
+      "parts": [
+        {
+          "role": "bootloader",
+          "path": "s3/bootloader.bin",
+          "offset": 0,
+          "size": 21056,
+          "sha256": "9e99f42d36090c68ff4d09502ee5590ddf36127f0727c27ad006b359dce63bc8",
+          "md5": "235b710b2feade62c9b6ae28878a97f0"
+        },
+        {
+          "role": "partition-table",
+          "path": "s3/partition-table.bin",
+          "offset": 32768,
+          "size": 3072,
+          "sha256": "9d1eb78d85bfd8cf40269ee4d50d15ae94cebd7d36de112c01944bc91d4726a7",
+          "md5": "d48fb3b6f109e72257839a122ea8c587"
+        },
+        {
+          "role": "app",
+          "path": "s3/app.bin",
+          "offset": 65536,
+          "size": 5375744,
+          "sha256": "29ab03d05a3b540f9dcd28db9e4450f6940ff15d3b9d2da883cf8189e203e2d2",
+          "md5": "c194082448388faa289a7cba0e99b9ee"
+        }
+      ],
+      "partitions": [
+        {
+          "name": "nvs",
+          "type": 1,
+          "subtype": 2,
+          "offset": 36864,
+          "size": 24576
+        },
+        {
+          "name": "phy_init",
+          "type": 1,
+          "subtype": 1,
+          "offset": 61440,
+          "size": 4096
+        },
+        {
+          "name": "factory",
+          "type": 0,
+          "subtype": 0,
+          "offset": 65536,
+          "size": 7340032
+        },
+        {
+          "name": "coredump",
+          "type": 1,
+          "subtype": 3,
+          "offset": 7405568,
+          "size": 262144
+        }
+      ]
+    }
+  }
+}

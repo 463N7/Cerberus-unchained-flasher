@@ -1,7 +1,7 @@
 # Cerberus Unchained web flasher
 
 [Open the flasher](https://463n7.github.io/Cerberus-unchained-flasher/) ·
-[rev149 experimental release](https://github.com/463N7/Cerberus-unchained-flasher/releases/tag/v0.1.0-dev.rev149)
+[rev154 experimental release](https://github.com/463N7/Cerberus-unchained-flasher/releases/tag/v0.1.0-dev.rev154)
 
 This repository contains only the built public installer, matched firmware
 images, SD downloads, user guides and redistribution notices. Firmware source,
@@ -9,13 +9,13 @@ development history, pull requests, tests and board diagnostics are not included
 
 Use desktop Chrome or Edge with a production S3/C5 Cerberus and a USB data
 cable. The installer checks all nine image hashes before any device write.
-The selected pair is rev149 / C5 75, protocol 2. This remains experimental;
+The selected pair is rev154 / C5 78, protocol 2. This remains experimental;
 see the release notes for validation and service limits.
 
 ## SD card and manual uploads
 
 The flasher's SD section provides the asset ZIP, checksum and copy instructions.
-The rev149 pack adds sample TXT/EPUB books and AVI video; merge it with existing assets. The upload-profile
+The rev149 SD pack is byte-for-byte current with the rev154 resource builder, including sample TXT/EPUB books and AVI video. Existing users do not need to recopy it; new users can merge it with existing assets. The upload-profile
 example is empty, with every service disabled. Keep completed profiles private.
 See [the setup guide](https://463n7.github.io/Cerberus-unchained-flasher/guides/wardrive-uploads.html).
 
@@ -28,17 +28,16 @@ The page includes TX/RX wiring, regulated 3.3 V power, BOOT/RESET steps,
 runtime SPI assignments, a binary download and a local report for each module.
 This profile requires at least 4 MB flash and differs from the onboard C5 image.
 Build and mocked installer checks pass; physical expansion-board acceptance
-remains pending. The main rev149 firmware package is unchanged.
+remains pending. The separate expansion image is rev154 / protocol 3, capability revision 1. Its runtime implementation is unchanged from rev149 and is compatible with the rev154 main firmware.
 
 ## Add GPS
 
 [GPS wiring and receiver profiles](https://463n7.github.io/Cerberus-unchained-flasher/#gps-pinout)
-are on the flasher page, below the SD section. Rev149 receives NMEA on S3 GPIO1
+are on the flasher page, below the SD section. Rev154 receives NMEA on S3 GPIO1
 from the GPS module's TX output. The full pinout also shows GPS RX to S3 GPIO2
 and GPS PPS to GPIO46. Use 3V3 or 5V for power according to your GPS board's
 requirements; UART/PPS signals must still match the S3's logic levels. RX and
-PPS connections are optional in rev149, which receives NMEA only and does not
-send commands or use PPS timing. LC29H reception/fix has been tested; ATGM336H has a firmware preset
+PPS connections are optional in rev154. It receives NMEA without sending commands, and can use configured PPS edges for timing; select NOT WIRED for omitted TX/PPS connections. Physical PPS timing acceptance remains unverified. LC29H reception/fix has been tested; ATGM336H has a firmware preset
 but remains physically unverified.
 
 ## Credits and notices

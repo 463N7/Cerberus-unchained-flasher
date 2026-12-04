@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "product": "Cerberus Unchained Expansion",
+  "version": "0.1.0-dev.rev154",
+  "releaseId": "cerberus-expansion-0.1.0-dev.rev154",
+  "sourceSha256": "8ff2079fd89c171fb2343b2941f64e27a1d50c1c54e3c5167f0fc5f699a28f32",
+  "builtUtc": "2026-12-04T22:37:02.725260+00:00",
+  "protocol": 3,
+  "firmware": 1,
+  "hardwareValidation": "not performed; experimental",
+  "download": "cerberus-c5-expansion-wroom-0.1.0-dev.rev154.zip",
+  "targets": {
+    "wroom": {
+      "chip": "esp32c5",
+      "flashSizeBytes": 4194304,
+      "flashMode": "dio",
+      "flashFrequency": "80m",
+      "partitions": [
+        {
+          "name": "nvs",
+          "type": 1,
+          "subtype": 2,
+          "offset": 36864,
+          "size": 24576
+        },
+        {
+          "name": "phy_init",
+          "type": 1,
+          "subtype": 1,
+          "offset": 61440,
+          "size": 4096
+        },
+        {
+          "name": "factory",
+          "type": 0,
+          "subtype": 0,
+          "offset": 65536,
+          "size": 1048576
+        }
+      ],
+      "parts": [
+        {
+          "role": "bootloader",
+          "path": "wroom/bootloader.bin",
+          "offset": 8192,
+          "size": 22192,
+          "sha256": "dfe294ac87d213b5b8d484065eff16a6b259a99367ddcff36dcf601eeb73c3fa",
+          "md5": "ce3308db76ff0dac8720632c35314897"
+        },
+        {
+          "role": "partition-table",
+          "path": "wroom/partition-table.bin",
+          "offset": 32768,
+          "size": 3072,
+          "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
+          "md5": "5d61d196adc3dba01928f264eb169be7"
+        },
+        {
+          "role": "app",
+          "path": "wroom/app.bin",
+          "offset": 65536,
+          "size": 926400,
+          "sha256": "d9aaba420954cf31b9e7d4bb6b398b202d684d539edb5f027f6f8bba6ad2ae37",
+          "md5": "e83aceb9f53410359274381b49189e66"
+        }
+      ],
+      "eraseRegions": [
+        {
+          "offset": 0,
+          "size": 4096
+        }
+      ]
+    }
+  }
+}

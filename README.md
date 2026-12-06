@@ -1,7 +1,7 @@
 # Cerberus Unchained web flasher
 
 [Open the flasher](https://463n7.github.io/Cerberus-unchained-flasher/) ·
-[rev154 experimental release](https://github.com/463N7/Cerberus-unchained-flasher/releases/tag/v0.1.0-dev.rev154)
+[December 5 rev154 maintenance release](https://github.com/463N7/Cerberus-unchained-flasher/releases/tag/v0.1.0-dev.rev154-maintenance-20261205)
 
 This repository contains only the built public installer, matched firmware
 images, SD downloads, user guides and redistribution notices. Firmware source,
@@ -9,8 +9,17 @@ development history, pull requests, tests and board diagnostics are not included
 
 Use desktop Chrome or Edge with a production S3/C5 Cerberus and a USB data
 cable. The installer checks all nine image hashes before any device write.
-The selected pair is rev154 / C5 78, protocol 2. This remains experimental;
-see the release notes for validation and service limits.
+The selected pair is rev154 / C5 78, protocol 2. This is the December 5
+maintenance package (release ID `rev154-maintenance-20261205`) and remains
+experimental; see the release notes for validation and service limits.
+
+## December 5 maintenance
+
+This update makes Recon Live Watch identify scan/capture errors, muted alerts,
+disabled categories and limited coverage instead of showing a generic waiting
+state. Optional activity buffers now prefer PSRAM, and a timed-out C5 Wi-Fi
+bank can request one fresh scan generation without treating partial or stale
+results as current.
 
 ## SD card and manual uploads
 

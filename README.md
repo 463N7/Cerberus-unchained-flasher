@@ -1,7 +1,7 @@
 # Cerberus Unchained web flasher
 
 [Open the flasher](https://463n7.github.io/Cerberus-unchained-flasher/) ·
-[December 5 rev154 maintenance release](https://github.com/463N7/Cerberus-unchained-flasher/releases/tag/v0.1.0-dev.rev154-maintenance-20261205)
+[December 8 rev154 integration release](https://github.com/463N7/Cerberus-unchained-flasher/releases/tag/v0.1.0-dev.rev154-pr11-20261208)
 
 This repository contains only the built public installer, matched firmware
 images, SD downloads, user guides and redistribution notices. Firmware source,
@@ -9,11 +9,21 @@ development history, pull requests, tests and board diagnostics are not included
 
 Use desktop Chrome or Edge with a production S3/C5 Cerberus and a USB data
 cable. The installer checks all nine image hashes before any device write.
-The selected pair is rev154 / C5 78, protocol 2. This is the December 5
-maintenance package (release ID `rev154-maintenance-20261205`) and remains
-experimental; see the release notes for validation and service limits.
+The selected pair remains rev154 / C5 78, protocol 2. This is the December 8
+PR #11 integration package (release ID `rev154-pr11-20261208`), rebuilt from
+merged source with all nine image hashes verified. It is a local-testing build:
+the upstream host-fixture gate is currently red; see the release notes for its
+validation status and service limits.
 
-## December 5 maintenance
+## December 8 PR #11 integration refresh
+
+This immutable package was rebuilt from merged PR #11 (`b8126c9`) as a matched
+S3, C5 and bridge set. The firmware version label remains rev154, so this
+release ID distinguishes the December 8 integration package from the earlier
+December 5 maintenance package. Build and package integrity checks passed;
+this exact package has not yet been installed on physical hardware.
+
+## Existing rev154 maintenance behavior
 
 This update makes Recon Live Watch identify scan/capture errors, muted alerts,
 disabled categories and limited coverage instead of showing a generic waiting
